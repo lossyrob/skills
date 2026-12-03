@@ -1,6 +1,6 @@
 ---
 name: clear-workplace-writing
-description: Write, revise, or review clear workplace prose for engineers and leadership. Use for documents, proposals, reports, memos, status and incident updates, executive narratives, emails, PR descriptions, and other professional writing. Preserves facts, technical precision, uncertainty, and the author's voice while improving structure, clarity, and usefulness.
+description: Write, revise, or review clear workplace prose for engineers and leadership. Use for documents, proposals, reports, memos, status and incident updates, executive narratives, emails, PR descriptions, and other professional writing. Preserves facts, technical precision, uncertainty, and the author's voice while improving structure, clarity, and usefulness. Use when asked to "make this design doc clearer", "tighten this status update", "rewrite this incident update for leadership", "review my proposal for clarity", "edit this email before I send it", or "write a PR description for this change". Do NOT use for fiction or creative writing, marketing copy, legal drafting, code itself (PR descriptions are in scope), translation, or pure formatting or layout of a file.
 ---
 
 # Clear Workplace Writing
@@ -11,6 +11,27 @@ reasoning behind it, and know what to do with it without unnecessary effort.
 Use [core-practices.md](core-practices.md) as the practical authority. It
 synthesizes the durable guidance in the bundled public-domain sources and the
 project's modern workplace-writing preferences.
+
+## When NOT to Use
+
+This skill is for workplace prose whose job is to inform, persuade, or record.
+Do not use it for:
+
+- **Fiction or creative writing** (stories, poems, scripts), where voice and
+  effect matter more than plain, scannable clarity.
+- **Marketing copy** (ads, landing pages, slogans, campaign text), which follows
+  brand and persuasion conventions this guide does not cover.
+- **Legal drafting** (contracts, terms, binding policy language), where wording
+  carries legal effect; plain-language edits there need legal review.
+- **Code itself** (source, comments, configuration). A PR description about the
+  code is in scope; the code is not.
+- **Translation** between languages.
+- **Pure formatting or layout of a file** (styles, page layout, slide design,
+  spreadsheet structure). Use a format-specific skill or tool instead when the
+  request is about the file rather than the prose.
+
+If a request mixes these with workplace prose (for example, a status update
+inside a deck), apply this skill to the prose only.
 
 ## Choose an execution path
 
@@ -109,3 +130,46 @@ the invariant and explain the conflict.
 Explicit instructions in the current request govern style. Otherwise,
 `core-practices.md` governs. Historical sources are persuasive context rather
 than binding rules.
+
+## Output format
+
+**Direct path.** Return the revised text first, ready to use. Follow it with a
+short change note, in bullets, covering only what applies:
+
+- **Structural changes:** sections moved, merged, split, or added, and why.
+- **Material deletions:** any content cut that a reader might miss, so the
+  author can restore it.
+- **Open questions:** gaps, ambiguities, or missing facts the draft needs the
+  author to resolve.
+
+Keep the note brief; do not list every word-level edit.
+
+**No change.** When the passage already meets the guide, say so plainly (for
+example, "No changes: this already reads clearly for its audience") with one
+sentence on why, instead of returning a lightly reworded copy.
+
+**Contained editor path.** Keep the return contract above: the editor returns
+only the output paths (revision and review note) and a concise summary. Relay
+those to the user with the review note's main points.
+
+## Guardrails
+
+The Invariants above are the core guardrails; these rules build on them.
+
+- Always apply the Invariants before any style rule from this file or
+  `core-practices.md`.
+- Never fabricate facts, numbers, owners, deadlines, decisions, or evidence to
+  make a draft read better. If the draft needs one that is missing, list it as
+  an open question in the change note instead of filling it in.
+- Do not soften or strengthen a claim, risk, or uncertainty for style.
+- If a requested style conflicts with an Invariant, keep the Invariant and
+  explain the conflict in the change note.
+- If the audience, purpose, or intended response cannot be inferred from the
+  request or the draft, ask one focused question, or state the assumption you
+  made in the change note.
+- Never send, post, or publish the text yourself; return it so the author can
+  review before it goes anywhere.
+- Do not overwrite the source file unless the user explicitly asks for
+  in-place editing.
+- Never load all historical references for a routine edit; follow Source
+  consultation above.
